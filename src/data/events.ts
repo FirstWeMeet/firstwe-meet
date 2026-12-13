@@ -22,18 +22,18 @@ export const upcoming: UpcomingEvent[] = [
     cta: 'Hoe werkt het?',
   },
   {
+    name: 'Nog geheim',
+    hint: 'Hint: begin alvast met je warming-up.',
+    revealed: false,
+  },
+  {
     name: 'Single Party',
     hint: 'Hint: zet je dansschoenen alvast klaar.',
     revealed: false,
   },
   {
     name: 'Friends Edition',
-    hint: 'Hint: deze keer neem je je beste vriend(in) mee.',
-    revealed: false,
-  },
-  {
-    name: 'Nog geheim',
-    hint: 'Hint: zoiets hebben we nog nooit gedaan.',
+    hint: 'Hint: eerst even snel kennismaken, daarna samen borrelen. Met je nieuwe vrienden.',
     revealed: false,
   },
 ];

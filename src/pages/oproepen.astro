@@ -110,6 +110,10 @@ const steps = [
       </div>
 
       <div class="place__form">
+        <p class="place__fallback">
+          Zie je het formulier niet?
+          <a href={`https://tally.so/r/${site.forms.oproepPlaatsen}`} target="_blank" rel="noopener">Open het in een nieuw tabblad</a>.
+        </p>
         <iframe
           data-tally-src={`https://tally.so/embed/${site.forms.oproepPlaatsen}?hideTitle=1&transparentBackground=1&dynamicHeight=1`}
           loading="lazy"
@@ -331,6 +335,14 @@ const steps = [
     border: 1px solid var(--line-strong);
   }
 
+  .place__fallback {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .place__fallback a {
+    color: var(--pink);
+  }
   .place__form iframe {
     display: block;
     border: 0;

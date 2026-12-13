@@ -39,10 +39,10 @@ export const oproepen: Oproep[] = [
   },
   {
     id: 'v2',
-    categorie: 'date',
-    titel: 'Wandelliefhebber zoekt vrouw (25–35)',
+    categorie: 'vriendschap',
+    titel: 'Wandelliefhebber zoekt wandelmaatje (en wie weet meer)',
     tekst:
-      'Ik ben het gelukkigst op een lange wandeling met een thermoskan koffie. Ik zoek een vrouw tussen de 25 en 35 die daar ook van houdt, en daarna best nog een drankje wil doen.',
+      'Ik ben het gelukkigst op een lange wandeling met een thermoskan koffie. Ik zoek een vrouw tussen de 25 en 35 die daar ook van houdt. Vooral op zoek naar vriendschap, maar als het meer wordt, sta ik daar zeker voor open.',
     geplaatst: '2026-12-13',
     voorbeeld: true,
   },

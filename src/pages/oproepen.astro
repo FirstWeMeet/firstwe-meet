@@ -1,0 +1,339 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import OproepCard from '../components/OproepCard.astro';
+import { oproepen, categorieen, type Categorie } from '../data/oproepen';
+import { site } from '../data/site';
+
+const used = Object.keys(categorieen).filter((c) => oproepen.some((o) => o.categorie === c)) as Categorie[];
+
+const steps = [
+  { title: 'Plaats je oproep', text: 'Via het formulier hieronder, of stuur ons een DM op Instagram.' },
+  { title: 'Wij zetten hem online', text: 'We lezen alles eerst zelf. Je oproep komt anoniem op de site: zonder contactgegevens.' },
+  { title: 'Iemand reageert', text: 'Reacties komen bij ons binnen. Voelt het voor jullie allebei goed, dan brengen we jullie in contact.' },
+];
+---
+
+<Base
+  title="Oproepen"
+  description="Op zoek naar een tennismaatje, iemand om F1 mee te kijken of een date die van wandelen houdt? Plaats een oproep bij First We Meet of reageer op een oproep."
+>
+  <PageHero eyebrow="Nieuw · Oproepen" image="/fotos/kaarten-schudden.jpg" imagePosition="50% 40%">
+    <Fragment slot="title">Op zoek naar<br /><span class="serif-italic accent">iemand?</span></Fragment>
+    <Fragment slot="lead">
+      Een tennismaatje voor woensdag. Iemand om de F1 mee te kijken. Een vrouw tussen de 25 en 35 die net zo graag wandelt
+      als jij. Wat je ook zoekt: plaats een oproep, en wij helpen je diegene te vinden.
+    </Fragment>
+    <Fragment slot="actions">
+      <a class="btn" href="#plaatsen">Plaats een oproep</a>
+      <a class="btn btn--ghost" href="#oproepen">Bekijk de oproepen</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section steps" aria-labelledby="steps-title">
+    <div class="container">
+      <h2 id="steps-title" class="sr-only">Zo werken oproepen</h2>
+      <ol class="steps__list">
+        {
+          steps.map((s, i) => (
+            <li>
+              <span class="steps__num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section board" id="oproepen" aria-labelledby="board-title">
+    <div class="container">
+      <div class="board__head">
+        <div>
+          <p class="eyebrow">Het prikbord</p>
+          <h2 id="board-title">Oproepen</h2>
+        </div>
+        {
+          used.length > 1 && (
+            <div class="filters" role="group" aria-label="Filter op soort oproep">
+              <button type="button" class="filter" aria-pressed="true" data-filter="alles">
+                Alles
+              </button>
+              {used.map((c) => (
+                <button type="button" class="filter" aria-pressed="false" data-filter={c}>
+                  {categorieen[c]}
+                </button>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      {
+        oproepen.every((o) => o.voorbeeld) && (
+          <p class="board__note">
+            We zijn net begonnen! Hieronder zie je een paar voorbeelden. Zodra de eerste echte oproepen binnen zijn, staan ze
+            hier.
+          </p>
+        )
+      }
+
+      <ul class="board__list">
+        {
+          oproepen.map((o) => (
+            <li data-categorie={o.categorie}>
+              <OproepCard oproep={o} />
+            </li>
+          ))
+        }
+      </ul>
+      <p class="board__empty" hidden>Nog geen oproepen in deze categorie. Misschien is de jouwe de eerste?</p>
+    </div>
+  </section>
+
+  <section class="section place" id="plaatsen" aria-labelledby="place-title">
+    <div class="container place__grid">
+      <div class="place__intro">
+        <p class="eyebrow">Plaats een oproep</p>
+        <h2 id="place-title">Wie zoek <span class="serif-italic accent">jij?</span></h2>
+        <p class="lead place__lead">
+          Vertel ons wie je zoekt en wat je samen wilt doen. Wij zetten je oproep anoniem online. Je naam, e-mail en
+          Instagram zien alleen wij.
+        </p>
+        <div class="place__dm">
+          <p>Liever via DM?</p>
+          <a class="btn btn--ghost" href={site.socials.instagram.url} target="_blank" rel="noopener">
+            Stuur ons een bericht op Instagram
+          </a>
+        </div>
+      </div>
+
+      <div class="place__form">
+        <iframe
+          data-tally-src={`https://tally.so/embed/${site.forms.oproepPlaatsen}?hideTitle=1&transparentBackground=1&dynamicHeight=1`}
+          loading="lazy"
+          width="100%"
+          height="1400"
+          title="Plaats een oproep"></iframe>
+        <noscript>
+          <a class="btn" href={`https://tally.so/r/${site.forms.oproepPlaatsen}`}>Open het formulier</a>
+        </noscript>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline src="https://tally.so/widgets/embed.js" async></script>
+<script is:inline>
+  // Load the Tally embed even if the widget script is blocked.
+  window.addEventListener('load', function () {
+    if (typeof Tally !== 'undefined') {
+      Tally.loadEmbeds();
+    } else {
+      document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function (el) {
+        el.src = el.dataset.tallySrc;
+      });
+    }
+  });
+</script>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const items = document.querySelectorAll<HTMLElement>('.board__list > li');
+  const empty = document.querySelector<HTMLElement>('.board__empty');
+
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      items.forEach((li) => {
+        const show = f === 'alles' || li.dataset.categorie === f;
+        li.hidden = !show;
+        if (show) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }),
+  );
+</script>
+
+<style>
+  .steps {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .steps__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem 2.5rem;
+  }
+
+  @media (min-width: 52rem) {
+    .steps__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .steps__list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+  }
+
+  .steps__num {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--pink);
+    color: var(--pink);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+  }
+
+  .steps__list p {
+    color: var(--cream-soft);
+    font-size: 0.98rem;
+  }
+
+  .board__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter {
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--cream-soft);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .filter:hover {
+    border-color: var(--pink);
+    color: var(--cream);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--bg);
+  }
+
+  .board__note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--pink);
+    background: var(--bg-2);
+    border-radius: 0 0.75rem 0.75rem 0;
+    color: var(--cream-soft);
+  }
+
+  .board__list {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 44rem) {
+    .board__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .board__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .board__list li:nth-child(3n + 1) {
+    transform: rotate(-0.8deg);
+  }
+
+  .board__list li:nth-child(3n + 2) {
+    transform: rotate(0.6deg);
+  }
+
+  .board__empty {
+    margin-top: 2rem;
+    color: var(--cream-soft);
+  }
+
+  .place {
+    background: var(--wine);
+  }
+
+  .place__grid {
+    display: grid;
+    gap: clamp(2rem, 6vw, 4rem);
+    align-items: start;
+  }
+
+  @media (min-width: 62rem) {
+    .place__grid {
+      grid-template-columns: 1fr 1.25fr;
+    }
+
+    .place__intro {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+
+  .place__lead {
+    margin-top: 1.25rem;
+  }
+
+  .place__dm {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .place__dm p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+  }
+
+  .place__form {
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+  }
+
+  .place__form iframe {
+    display: block;
+    border: 0;
+    min-height: 40rem;
+  }
+</style>

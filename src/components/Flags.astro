@@ -1,24 +1,23 @@
 ---
 const red = [
-  'Knows your star sign, your ex and your LinkedIn before the first drink',
-  'Sends the group chat a screenshot of your profile',
-  '“So… what do you do?” as the opening line',
-  'Paying €15 a month to swipe on people they’ll never meet',
+  'Kent je sterrenbeeld, je ex en je LinkedIn al voor het eerste drankje',
+  'Stuurt een screenshot van je profiel naar de groepsapp',
+  '"Dus… wat doe jij?" als openingszin',
+  'Elke maand €15 betalen om te swipen op mensen die je nooit ziet',
 ];
 
 const green = [
-  'Shows up without knowing a thing about you',
-  'Asks a second question about your answer',
-  'Brings a friend for courage (and that friend gets a date too)',
-  'Only pays when there’s actually a date',
+  'Komt opdagen zonder iets over je te weten',
+  'Stelt een tweede vraag over jouw antwoord',
+  'Neemt een vriend(in) mee voor de moed (en die heeft ook een date)',
+  'Betaalt pas als er echt een date is',
 ];
-
 ---
 
 <section class="section flags" aria-labelledby="flags-title">
   <div class="container">
-    <p class="eyebrow">Dating, rated</p>
-    <h2 id="flags-title"><span class="accent">Red flags,</span> <span class="serif-italic flags__green">green flags.</span></h2>
+    <p class="eyebrow">Daten, beoordeeld</p>
+    <h2 id="flags-title"><span class="flags__red">Red flags,</span> <span class="serif-italic flags__green">green flags.</span></h2>
 
     <div class="flags__grid">
       <div class="flags__col flags__col--red">
@@ -40,12 +39,12 @@ const green = [
 </section>
 
 <style>
-  .flags {
-    padding-top: 0;
+  .flags__red {
+    color: #ff6b5e;
   }
 
   .flags__green {
-    color: var(--green);
+    color: #7fd3a0;
   }
 
   .flags__grid {
@@ -61,15 +60,16 @@ const green = [
   }
 
   .flags__col {
-    --c: var(--red);
-    border: 1.5px solid var(--line);
-    border-top: 6px solid var(--c);
+    --c: #ff6b5e;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--c);
     border-radius: var(--radius);
     padding: clamp(1.4rem, 4vw, 2rem);
   }
 
   .flags__col--green {
-    --c: var(--green);
+    --c: #7fd3a0;
   }
 
   .flags__col h3 {
@@ -84,16 +84,12 @@ const green = [
     width: 1.6rem;
     height: 1.6rem;
     flex: none;
-  }
-
-  .flags__col--red .flag {
     animation: wave 2.4s ease-in-out infinite;
     transform-origin: 20% 90%;
   }
 
   .flags__col--green .flag {
-    animation: wave 2.4s ease-in-out 1.2s infinite;
-    transform-origin: 20% 90%;
+    animation-delay: 1.2s;
   }
 
   @keyframes wave {
@@ -117,6 +113,7 @@ const green = [
     position: relative;
     padding: 0.8rem 0 0.8rem 1.6rem;
     border-top: 1px solid var(--line);
+    color: var(--cream-soft);
   }
 
   .flags__col li::before {

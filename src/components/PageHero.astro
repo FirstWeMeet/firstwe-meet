@@ -1,0 +1,73 @@
+---
+interface Props {
+  eyebrow: string;
+  image: string;
+  imagePosition?: string;
+}
+const { eyebrow, image, imagePosition = '50% 50%' } = Astro.props;
+---
+
+<section class="phero">
+  <img class="phero__bg photo" src={image} alt="" width="1800" height="1205" fetchpriority="high" style={`object-position:${imagePosition}`} />
+  <div class="phero__shade" aria-hidden="true"></div>
+  <div class="container phero__inner">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="phero__title"><slot name="title" /></h1>
+    <div class="lead phero__lead"><slot name="lead" /></div>
+    <div class="phero__actions"><slot name="actions" /></div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .phero {
+    position: relative;
+    isolation: isolate;
+    min-height: min(78svh, 46rem);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+  }
+
+  .phero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .phero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgb(29 12 13 / 0.2) 0%, rgb(29 12 13 / 0.45) 45%, rgb(29 12 13 / 0.97) 100%),
+      linear-gradient(90deg, rgb(29 12 13 / 0.7) 0%, rgb(29 12 13 / 0) 75%);
+  }
+
+  .phero__inner {
+    padding-block: 7rem clamp(2.5rem, 7vw, 4.5rem);
+  }
+
+  .phero__title {
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.25rem;
+  }
+
+  .phero__lead {
+    max-width: 36rem;
+  }
+
+  .phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .phero__actions:empty {
+    display: none;
+  }
+</style>

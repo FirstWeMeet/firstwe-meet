@@ -1,0 +1,204 @@
+---
+import { upcoming } from '../data/events';
+import { site } from '../data/site';
+import { shortDate } from '../data/format';
+
+const count = upcoming.length;
+---
+
+<section class="section upcoming" id="events" aria-labelledby="events-title">
+  <div class="container">
+    <div class="upcoming__head">
+      <p class="upcoming__count" aria-hidden="true">{count}</p>
+      <div>
+        <p class="eyebrow">Binnenkort</p>
+        <h2 id="events-title">
+          Er komen <span class="serif-italic accent">{count} events</span> aan.
+        </h2>
+        <p class="lead upcoming__lead">
+          De data maken we binnenkort bekend. Eén ding verklappen we alvast: er komt een nieuwe blind date night, en je
+          kunt je nu al aanmelden.
+        </p>
+      </div>
+    </div>
+
+    <ol class="upcoming__list">
+      {
+        upcoming.map((e, i) => (
+          <li class:list={['event', { 'event--secret': !e.revealed }]}>
+            <div class="event__top">
+              <span class="event__num">{String(i + 1).padStart(2, '0')}</span>
+              {e.revealed ? (
+                <span class="tag tag--pink">
+                  <span class="pulse" aria-hidden="true" />
+                  {e.status}
+                </span>
+              ) : (
+                <span class="tag">Datum volgt</span>
+              )}
+            </div>
+
+            {e.revealed ? (
+              <h3 class="event__name">{e.name}</h3>
+            ) : (
+              <h3 class="event__name">
+                <span class="redacted" aria-hidden="true">{e.name}</span>
+                <span class="sr-only">Nog geheim</span>
+              </h3>
+            )}
+
+            <p class="event__hint">{e.hint}</p>
+
+            {e.revealed && (
+              <div class="event__actions">
+                <a class="btn" href={site.forms.blindDateNl} target="_blank" rel="noopener">
+                  Meld je aan
+                </a>
+                {e.href && (
+                  <a class="btn btn--ghost" href={e.href}>
+                    {e.cta}
+                  </a>
+                )}
+              </div>
+            )}
+
+            {e.date && <p class="event__date">{shortDate(e.date)}</p>}
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="upcoming__follow">
+      Als eerste horen wanneer? Volg ons op{' '}
+      <a href={site.socials.instagram.url} target="_blank" rel="noopener">Instagram</a>{' '}of{' '}
+      <a href={site.socials.tiktok.url} target="_blank" rel="noopener">TikTok</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .upcoming__head {
+    display: grid;
+    gap: 1rem 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 52rem) {
+    .upcoming__head {
+      grid-template-columns: auto 1fr;
+    }
+  }
+
+  .upcoming__count {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(9rem, 28vw, 17rem);
+    line-height: 0.8;
+    color: var(--pink);
+    letter-spacing: -0.05em;
+  }
+
+  .upcoming__lead {
+    margin-top: 1.25rem;
+  }
+
+  .upcoming__list {
+    list-style: none;
+    margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .upcoming__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 70rem) {
+    .upcoming__list {
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    }
+  }
+
+  .event {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+    padding: clamp(1.4rem, 3vw, 1.9rem);
+    border-radius: var(--radius);
+    background: var(--wine);
+    min-height: 15rem;
+  }
+
+  .event--secret {
+    background: var(--bg-2);
+    border: 1px dashed var(--line-strong);
+  }
+
+  .event__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .event__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--pink);
+  }
+
+  .event__name {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+  }
+
+  .event__hint {
+    color: var(--cream-soft);
+    font-size: 1rem;
+  }
+
+  .event--secret .event__hint {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  .event__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .redacted {
+    display: inline-block;
+    background: var(--cream);
+    color: transparent;
+    border-radius: 3px;
+    user-select: none;
+    transform: rotate(-1deg);
+    font-size: 0.8em;
+    line-height: 1.1;
+    padding-inline: 0.1em;
+  }
+
+  .event:hover .redacted {
+    background: var(--pink);
+  }
+
+  .upcoming__follow {
+    margin-top: 2rem;
+    color: var(--cream-soft);
+  }
+
+  .upcoming__follow a {
+    color: var(--pink);
+    text-underline-offset: 3px;
+  }
+</style>

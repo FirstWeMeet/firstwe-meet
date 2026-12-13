@@ -1,15 +1,42 @@
-// Add new nights here. `date` is the local date in Rotterdam (YYYY-MM-DD).
-// Set `time` once you know it, e.g. '20:00'.
+// The events that are coming up. Keep `revealed: false` until you announce one:
+// the site then shows only the hint and a blacked-out name.
+// Once you know a date, add it as 'YYYY-MM-DD' (local date in Rotterdam).
 
-export type DateNight = {
-  date: string;
-  time?: string;
-  label?: string;
+export type UpcomingEvent = {
+  name: string;
+  hint: string;
+  revealed: boolean;
+  date?: string;
+  status?: string;
+  href?: string;
+  cta?: string;
 };
 
-export const nights: DateNight[] = [
-  { date: '2026-12-10', label: 'Opening night (try-out)' },
+export const upcoming: UpcomingEvent[] = [
+  {
+    name: 'Blind Date Night #2',
+    hint: 'Eén tafel, twee drankjes en iemand die je nog nooit hebt gezien. Na 10 december wilden jullie meer, dus hij komt er.',
+    revealed: true,
+    status: 'Aanmelden kan al',
+    href: '/blind-dates',
+    cta: 'Hoe werkt het?',
+  },
+  {
+    name: 'Single Party',
+    hint: 'Hint: zet je dansschoenen alvast klaar.',
+    revealed: false,
+  },
+  {
+    name: 'Friends Edition',
+    hint: 'Hint: deze keer neem je je beste vriend(in) mee.',
+    revealed: false,
+  },
+  {
+    name: 'Nog geheim',
+    hint: 'Hint: zoiets hebben we nog nooit gedaan.',
+    revealed: false,
+  },
 ];
 
-export const scheduleNote =
-  'After the opening night we host a new night roughly every two weeks. New dates are announced on Instagram and TikTok first.';
+// Past nights, for the recap on the blind date page.
+export const pastNights = [{ date: '2026-12-10', label: 'Blind Date Night #1', venue: 'Café De Gulle Gier' }];

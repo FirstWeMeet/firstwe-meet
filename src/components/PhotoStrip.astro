@@ -1,0 +1,86 @@
+---
+interface Props {
+  photos?: string[];
+}
+
+const {
+  photos = [
+    'proosten-overhemd',
+    'shut-the-box-kaarten',
+    'cocktails-van-boven',
+    'ruiten-tien',
+    'aan-de-bar',
+    'cocktails-in-hand',
+    'hand-in-hand-spel',
+    'proosten-van-achter',
+  ],
+} = Astro.props;
+---
+
+<section class="strip" aria-label="Sfeerfoto's">
+  <div class="strip__track">
+    {
+      [...photos, ...photos].map((p, i) => (
+        <img
+          class="strip__img photo"
+          src={`/fotos/${p}.jpg`}
+          alt=""
+          width="1800"
+          height="1205"
+          loading="lazy"
+          decoding="async"
+          aria-hidden={i >= photos.length ? 'true' : undefined}
+        />
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .strip {
+    overflow: hidden;
+    padding-block: 1rem;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .strip__track {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+    animation: slide 70s linear infinite;
+  }
+
+  .strip:hover .strip__track {
+    animation-play-state: paused;
+  }
+
+  .strip__img {
+    width: clamp(14rem, 30vw, 22rem);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 1rem;
+  }
+
+  .strip__img:nth-child(odd) {
+    transform: rotate(-1.2deg);
+  }
+
+  .strip__img:nth-child(even) {
+    transform: rotate(1deg) translateY(0.5rem);
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(calc(-50% - 0.5rem));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .strip__track {
+      animation: none;
+    }
+    .strip {
+      overflow-x: auto;
+    }
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+const items = [
+  {
+    title: 'Blind dates',
+    text: 'Wij matchen je met iemand die je nog nooit hebt gezien. Jullie ontmoeten elkaar aan een tafeltje, met een drankje.',
+    img: '/fotos/handen-cocktails.jpg',
+    href: '/blind-dates',
+    cta: 'Zo werkt het',
+  },
+  {
+    title: 'Single parties',
+    text: 'Een avond vol singles, muziek en net iets te veel oogcontact. Geen druk, wel kansen.',
+    img: '/fotos/proosten-orgel.jpg',
+    soon: true,
+  },
+  {
+    title: 'Friends edities',
+    text: 'Niet elke ontmoeting hoeft een date te zijn. Nieuwe vrienden maken in een nieuwe stad (of je eigen stad).',
+    img: '/fotos/shut-the-box-dobbelen.jpg',
+    soon: true,
+  },
+  {
+    title: 'Oproepen',
+    text: 'Zoek je een tennismaatje, iemand om F1 mee te kijken of een date die van wandelen houdt? Plaats een oproep.',
+    img: '/fotos/kaarten-schudden.jpg',
+    href: '/oproepen',
+    cta: 'Bekijk oproepen',
+  },
+];
+---
+
+<section class="section what" aria-labelledby="what-title">
+  <div class="container">
+    <p class="eyebrow">Wat we doen</p>
+    <h2 id="what-title">
+      Meer dan daten. <span class="serif-italic accent">Gewoon ontmoeten.</span>
+    </h2>
+    <p class="lead what__lead">
+      We begonnen met blind dates, maar het gaat ons om iets groters: mensen die elkaar in het echt leren kennen. Voor
+      liefde, vriendschap of een maatje om dingen mee te doen.
+    </p>
+
+    <ul class="what__grid">
+      {
+        items.map((item) => (
+          <li class="tile">
+            <div class="tile__img">
+              <img class="photo" src={item.img} alt="" width="1800" height="1205" loading="lazy" decoding="async" />
+              {item.soon && <span class="tag tile__soon">Binnenkort</span>}
+            </div>
+            <div class="tile__body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              {item.href && (
+                <a class="tile__link" href={item.href}>
+                  {item.cta} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .what {
+    background: var(--bg-2);
+  }
+
+  .what__lead {
+    margin-top: 1.25rem;
+  }
+
+  .what__grid {
+    list-style: none;
+    margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 44rem) {
+    .what__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 70rem) {
+    .what__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .tile {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+
+  .tile__img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .tile__img img {
+    transition: transform 0.6s ease;
+  }
+
+  .tile:hover .tile__img img {
+    transform: scale(1.04);
+  }
+
+  .tile__soon {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgb(29 12 13 / 0.8);
+    border-color: transparent;
+    color: var(--cream);
+    backdrop-filter: blur(6px);
+  }
+
+  .tile__body {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.4rem;
+  }
+
+  .tile__body p {
+    color: var(--cream-soft);
+    font-size: 0.98rem;
+  }
+
+  .tile__link {
+    margin-top: 0.4rem;
+    color: var(--pink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .tile__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<section class:list={['section', 'night', { 'night--compact': compact }]} aria-labelledby="night-title">
+  <div class="container">
+    <div class="night__head">
+      <div>
+        <p class="eyebrow">10 december · Café De Gulle Gier</p>
+        <h2 id="night-title">
+          Zo was onze <span class="serif-italic accent">eerste avond.</span>
+        </h2>
+      </div>
+      <p class="lead night__lead">
+        Op 10 december vond onze allereerste blind date night plaats. Een café vol mensen die elkaar nog nooit hadden
+        gezien. Dit stuurden jullie ons de dag erna:
+      </p>
+    </div>
+
+    <figure class="night__figure">
+      <img
+        class="night__photo"
+        src="/fotos/reacties-eerste-avond.jpg"
+        alt="Foto van de eerste blind date night in Café De Gulle Gier, met daaroverheen berichtjes van gasten: 'Heeee, wat ontzettend leuke avond!!! Echt genoten.', 'Het was zo'n succes', 'Ben echt benieuwd naar de volgende events'."
+        width="1800"
+        height="1013"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .night__head {
+    display: grid;
+    gap: 1.25rem 4rem;
+    align-items: end;
+  }
+
+  @media (min-width: 60rem) {
+    .night__head {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+
+  .night__figure {
+    margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+    border-radius: calc(var(--radius) * 1.2);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 2rem 4rem -2rem rgb(0 0 0 / 0.6);
+  }
+
+  .night__photo {
+    width: 100%;
+    height: auto;
+  }
+</style>

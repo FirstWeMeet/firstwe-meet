@@ -5,34 +5,25 @@ interface Props {
 const { size = 'sm' } = Astro.props;
 ---
 
-<span class:list={['logo', `logo--${size}`]} translate="no">
-  <span>First we</span>
-  <span class="logo__meet">meet<span class="logo__dot" aria-hidden="true">.</span></span>
-</span>
+<img
+  class:list={['logo', `logo--${size}`]}
+  src="/logo.png"
+  width="640"
+  height="223"
+  alt="First We Meet"
+  decoding="async"
+/>
 
 <style>
   .logo {
-    display: inline-flex;
-    gap: 0.28em;
-    align-items: baseline;
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    white-space: nowrap;
+    width: auto;
   }
 
   .logo--sm {
-    font-size: 1.3rem;
+    height: 2.6rem;
   }
 
   .logo--lg {
-    font-size: clamp(2rem, 6vw, 3rem);
-  }
-
-  .logo__meet {
-    font-style: italic;
-    font-weight: 500;
-    color: var(--red);
+    height: clamp(4rem, 12vw, 6rem);
   }
 </style>

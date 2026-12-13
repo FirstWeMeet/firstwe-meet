@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Mystery from '../components/Mystery.astro';
+import Flags from '../components/Flags.astro';
+import FirstNight from '../components/FirstNight.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Blind Date Night"
+  description="Blind date nights in Rotterdam. Wij zoeken je match, jullie ontmoeten elkaar aan een tafeltje. Je betaalt pas als je een match hebt: €20, eerste drankje inbegrepen."
+>
+  <PageHero eyebrow="Blind Date Night · Rotterdam" image="/fotos/handen-cocktails.jpg" imagePosition="50% 60%">
+    <Fragment slot="title">Blind<br /><span class="serif-italic accent">Date Night.</span></Fragment>
+    <Fragment slot="lead">
+      Geen foto's, geen profielen, geen swipen. Gewoon een tafeltje, een drankje en iemand die je nog nooit hebt gezien.
+    </Fragment>
+    <Fragment slot="actions">
+      <a class="btn" href={site.forms.blindDateNl} target="_blank" rel="noopener">Meld je aan</a>
+      <a class="btn btn--ghost" href="#hoe">Hoe werkt het?</a>
+      <a class="en-link" href={site.forms.blindDateEn} target="_blank" rel="noopener" lang="en">Sign up in English →</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="next" aria-label="Volgende blind date night">
+    <div class="container">
+      <div class="next__ticket">
+        <div>
+          <p class="next__kicker"><span class="pulse" aria-hidden="true"></span> Aanmelden kan al</p>
+          <p class="next__title">Blind Date Night #2</p>
+        </div>
+        <dl class="next__meta">
+          <div><dt>Wanneer</dt><dd>Datum volgt</dd></div>
+          <div><dt>Waar</dt><dd>Rotterdam</dd></div>
+          <div><dt>Prijs</dt><dd>€{site.blindDate.price}, {site.blindDate.includes}</dd></div>
+        </dl>
+        <p class="next__note">
+          Meld je nu aan, dan nemen we je mee in de matching zodra de datum bekend is. Je betaalt pas als je een match hebt.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <HowItWorks />
+  <Mystery />
+  <FirstNight compact />
+  <PhotoStrip photos={['eerste-avond-gulle-gier', 'proosten-overhemd', 'cocktails-piano', 'hand-in-hand-spel', 'cocktails-close-up', 'drinken-samen']} />
+  <Flags />
+
+  <section class="section signup" aria-labelledby="signup-title">
+    <div class="container">
+      <div class="signup__box">
+        <p class="tag tag--pink signup__status"><span class="pulse" aria-hidden="true"></span> Aanmelden voor #2 is open</p>
+        <h2 id="signup-title">
+          Iemand wacht<br />
+          <span class="serif-italic accent">om jou te ontmoeten.</span>
+        </h2>
+        <p class="lead signup__lead">Het formulier duurt een paar minuten. Daarna gaan wij voor je op zoek.</p>
+        <div class="signup__actions">
+          <a class="btn" href={site.forms.blindDateNl} target="_blank" rel="noopener">Meld je aan</a>
+          <a class="btn btn--ghost" href={site.forms.blindDateEn} target="_blank" rel="noopener" lang="en">Sign up in English</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .en-link {
+    color: var(--cream-soft);
+    font-weight: 500;
+    text-underline-offset: 3px;
+  }
+
+  .en-link:hover {
+    color: var(--pink);
+  }
+
+  .next {
+    margin-top: -1px;
+    padding-bottom: 1rem;
+  }
+
+  .next__ticket {
+    display: grid;
+    gap: 1.25rem 3rem;
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    border-radius: var(--radius);
+    background: var(--wine);
+    -webkit-mask: radial-gradient(circle 0.6rem at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 0.6rem at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle 0.6rem at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 0.6rem at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+
+  @media (min-width: 60rem) {
+    .next__ticket {
+      grid-template-columns: auto 1fr 1fr;
+    }
+  }
+
+  .next__kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+
+  .next__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-top: 0.3rem;
+  }
+
+  .next__meta {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  .next__meta div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .next__meta dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .next__meta dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .next__note {
+    color: var(--cream-soft);
+    font-size: 0.98rem;
+  }
+
+  .signup__box {
+    text-align: center;
+    padding: clamp(2.5rem, 8vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+    border: 1px solid var(--line-strong);
+    border-radius: calc(var(--radius) * 1.5);
+    background: radial-gradient(40rem 20rem at 50% 120%, rgb(240 138 148 / 0.18), transparent 70%), var(--bg-2);
+  }
+
+  .signup__status {
+    margin: 0 0 1.5rem;
+  }
+
+  .signup__lead {
+    margin: 1.5rem auto 2rem;
+  }
+
+  .signup__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+</style>

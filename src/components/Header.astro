@@ -1,19 +1,34 @@
 ---
 import Logo from './Logo.astro';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/#events', label: 'Events' },
+  { href: '/blind-dates', label: 'Blind dates' },
+  { href: '/oproepen', label: 'Oproepen' },
+];
 ---
 
 <header class="header">
   <div class="container header__inner">
-    <a href="#top" class="header__brand" aria-label="First We Meet, back to top">
+    <a href="/" class="header__brand" aria-label="First We Meet, naar de homepage">
       <Logo />
     </a>
-    <nav aria-label="Main">
+    <nav aria-label="Hoofdmenu" class="header__nav-wrap">
       <ul class="header__nav">
-        <li class="hide-sm"><a href="#how">How it works</a></li>
-        <li class="hide-sm"><a href="#dates">Dates</a></li>
-        <li><a class="btn header__cta" href="#signup">Sign up</a></li>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
+    <a class="btn header__cta" href={site.forms.blindDateNl} target="_blank" rel="noopener">Meld je aan</a>
   </div>
 </header>
 
@@ -22,27 +37,28 @@ import Logo from './Logo.astro';
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(255 255 255 / 0.88);
-    backdrop-filter: saturate(1.4) blur(10px);
-    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    background: rgb(29 12 13 / 0.82);
+    backdrop-filter: saturate(1.3) blur(12px);
+    -webkit-backdrop-filter: saturate(1.3) blur(12px);
     border-bottom: 1px solid var(--line);
   }
 
   .header__inner {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
-    justify-content: space-between;
-    min-height: 4rem;
+    gap: 1rem;
+    min-height: 4.25rem;
   }
 
   .header__brand {
-    text-decoration: none;
+    display: block;
   }
 
   .header__nav {
     display: flex;
-    align-items: center;
-    gap: clamp(1rem, 3vw, 2rem);
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 2.25rem);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -50,25 +66,44 @@ import Logo from './Logo.astro';
     font-size: 0.95rem;
   }
 
-  .header__nav a:not(.btn) {
+  .header__nav a {
     text-decoration: none;
-    background: linear-gradient(var(--red), var(--red)) 0 100% / 0 2px no-repeat;
-    transition: background-size 0.2s ease;
+    color: var(--cream-soft);
+    padding-block: 0.4rem;
+    background: linear-gradient(var(--pink), var(--pink)) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.2s ease, color 0.2s ease;
   }
 
-  .header__nav a:not(.btn):hover {
-    background-size: 100% 2px;
+  .header__nav a:hover,
+  .header__nav a[aria-current='page'] {
+    color: var(--cream);
+    background-size: 100% 1.5px;
   }
 
   .header__cta {
     min-height: 2.5rem;
     padding: 0.4rem 1.1rem;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 
-  @media (max-width: 40rem) {
-    .hide-sm {
-      display: none;
+  @media (max-width: 46rem) {
+    .header__inner {
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      row-gap: 0;
+      padding-top: 0.6rem;
+    }
+
+    .header__nav-wrap {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      border-top: 1px solid var(--line);
+      margin-top: 0.6rem;
+    }
+
+    .header__nav {
+      justify-content: space-between;
+      padding-block: 0.35rem;
     }
   }
 </style>

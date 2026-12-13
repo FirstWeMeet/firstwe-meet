@@ -1,0 +1,93 @@
+---
+import OproepCard from './OproepCard.astro';
+import { oproepen } from '../data/oproepen';
+
+const latest = oproepen.slice(0, 3);
+---
+
+<section class="section preview" aria-labelledby="preview-title">
+  <div class="container">
+    <div class="preview__head">
+      <div>
+        <p class="eyebrow"><span class="tag tag--pink preview__new">Nieuw</span> Oproepen</p>
+        <h2 id="preview-title">
+          Op zoek naar <span class="serif-italic accent">iemand?</span>
+        </h2>
+      </div>
+      <p class="lead">
+        Een tennismaatje voor woensdag, iemand om de F1 mee te kijken of een date die net zo graag wandelt als jij. Plaats
+        een oproep, wij zetten hem anoniem online en brengen jullie in contact.
+      </p>
+    </div>
+
+    <ul class="preview__list">
+      {
+        latest.map((o, i) => (
+          <li style={`--tilt:${[-1.2, 0.8, -0.5][i % 3]}deg`}>
+            <OproepCard oproep={o} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="preview__actions">
+      <a class="btn" href="/oproepen#plaatsen">Plaats een oproep</a>
+      <a class="btn btn--ghost" href="/oproepen">Alle oproepen</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .preview {
+    background:
+      radial-gradient(60rem 30rem at 85% 0%, rgb(240 138 148 / 0.12), transparent 70%),
+      var(--wine);
+  }
+
+  .preview__head {
+    display: grid;
+    gap: 1.25rem 4rem;
+    align-items: end;
+  }
+
+  @media (min-width: 60rem) {
+    .preview__head {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+
+  .preview__new {
+    margin-right: 0.25rem;
+    letter-spacing: 0.08em;
+  }
+
+  .preview__list {
+    list-style: none;
+    margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 56rem) {
+    .preview__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .preview__list li {
+    transform: rotate(var(--tilt));
+    transition: transform 0.25s ease;
+  }
+
+  .preview__list li:hover {
+    transform: rotate(0) translateY(-4px);
+  }
+
+  .preview__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+</style>

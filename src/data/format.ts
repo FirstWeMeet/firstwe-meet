@@ -2,7 +2,7 @@
 const toDate = (iso: string) => new Date(`${iso}T12:00:00Z`);
 
 const fmt = (iso: string, options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', ...options }).format(toDate(iso));
+  new Intl.DateTimeFormat('nl-NL', { timeZone: 'Europe/Amsterdam', ...options }).format(toDate(iso));
 
 export const weekday = (iso: string) => fmt(iso, { weekday: 'long' });
 export const weekdayShort = (iso: string) => fmt(iso, { weekday: 'short' });

@@ -1,30 +1,32 @@
 ---
 import { site } from '../data/site';
 
+const { price, includes, venue } = site.blindDate;
+
 const steps = [
   {
-    title: 'Sign up and pick three nights',
-    text: 'Tell us who you’d like to meet and your age preference, then choose three nights that work for you. That’s it. No photos, no bio.',
+    title: 'Meld je aan',
+    text: 'Vul het formulier in: wie je wilt ontmoeten, de leeftijd van je date en een beetje over jezelf. Je date krijgt daar niks van te zien. Geen foto, geen naam.',
   },
   {
-    title: 'We find your match',
-    text: 'We pair you with someone based on who you’re looking for and the age range you’ve chosen.',
+    title: 'Wij zoeken je match',
+    text: 'Op basis van je antwoorden zoeken wij iemand die echt bij je past. Met de hand, niet met een algoritme.',
   },
   {
-    title: 'Hear from us a week before',
-    text: `One week before the night, we’ll let you know if you have a match. Only then do you pay: €${site.price.amount}, ${site.price.includes}.`,
+    title: 'Bevestig je plek',
+    text: `Hebben we een match? Dan krijg je een mail. Pas dan betaal je: €${price}, ${includes}. Je hebt 4 dagen om je plek te bevestigen.`,
   },
   {
-    title: 'Meet. Then dance.',
-    text: `Your one-on-one blind date takes place at ${site.venue.name}. Afterwards a DJ takes over, and everyone stays for the rest of the night.`,
+    title: 'Ontmoet elkaar',
+    text: `Meld je bij binnenkomst bij ons in ${venue}. Wij brengen je naar je tafel, en dan is het aan jullie.`,
   },
 ];
 ---
 
-<section class="section how" id="how" aria-labelledby="how-title">
+<section class="section how" id="hoe" aria-labelledby="how-title">
   <div class="container">
-    <p class="eyebrow">How it works</p>
-    <h2 id="how-title">Four steps. <span class="serif-italic accent">Zero swipes.</span></h2>
+    <p class="eyebrow">Zo werkt het</p>
+    <h2 id="how-title">Vier stappen. <span class="serif-italic accent">Nul swipes.</span></h2>
 
     <ol class="how__steps">
       {
@@ -43,53 +45,44 @@ const steps = [
     <div class="how__extras">
       <article class="card card--price">
         <p class="card__big">
-          €{site.price.amount}
+          €{price}
           <span>per date</span>
         </p>
-        <h3>Pay for a date, not for an app</h3>
-        <p>
-          No subscription, no premium tier, no hidden costs. You only pay once you have a confirmed match, and your
-          first drink is included.
-        </p>
+        <h3>Je betaalt voor een date, niet voor een app</h3>
+        <p>Geen abonnement, geen premium, geen verborgen kosten. Je betaalt pas als je een match hebt, en je eerste drankje zit erbij.</p>
       </article>
 
-      <article class="card card--friend">
+      <article class="card">
         <p class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 48 32" width="56" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="6"></circle><circle cx="33" cy="10" r="6"></circle><path d="M4 30c0-6.6 5.4-11 12-11s12 4.4 12 11"></path><path d="M24 22.5c2.2-2.2 5.4-3.5 9-3.5 6.6 0 12 4.4 12 11"></path></svg>
         </p>
-        <h3>Bring a friend</h3>
-        <p>
-          Some people walk in feeling relaxed. Others like a familiar face nearby. Sign up together with a friend and,
-          if you’re both matched, you’ll have your dates on the same night.
-        </p>
+        <h3>Neem een vriend(in) mee</h3>
+        <p>Liever een bekend gezicht in de buurt? Meld je samen aan. Hebben jullie allebei een match, dan hebben jullie je date op dezelfde avond.</p>
       </article>
 
-      <article class="card card--who">
-        <h3>Who it’s for</h3>
+      <article class="card">
+        <h3>Voor wie?</h3>
         <ul class="tags">
-          <li>Mostly 20–30</li>
-          <li>Up to 40 welcome</li>
-          <li>Queer-friendly</li>
-          <li>Internationals welcome</li>
-          <li>{site.venue.city}</li>
+          <li class="tag">Vooral 20–30</li>
+          <li class="tag">Tot 40 welkom</li>
+          <li class="tag tag--pink">Queer-friendly</li>
+          <li class="tag">Ook in het Engels</li>
+          <li class="tag">{site.city}</li>
         </ul>
-        <p>Whoever you’re into, whatever language you speak: if you’re curious enough to show up, you belong here.</p>
+        <p>Op wie je ook valt, welke taal je ook spreekt: als je nieuwsgierig genoeg bent om te komen, hoor je erbij.</p>
       </article>
     </div>
   </div>
 </section>
 
 <style>
-  .how {
-    background: var(--blush);
-  }
-
   .how__steps {
     list-style: none;
     margin: clamp(2.5rem, 6vw, 4rem) 0 0;
     padding: 0;
     display: grid;
     gap: 1rem;
+    counter-reset: step;
   }
 
   @media (min-width: 48rem) {
@@ -105,7 +98,8 @@ const steps = [
   }
 
   .how__step {
-    background: var(--paper);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: clamp(1.4rem, 3vw, 1.75rem);
     display: grid;
@@ -118,11 +112,11 @@ const steps = [
     font-style: italic;
     font-size: 2.6rem;
     line-height: 1;
-    color: var(--red);
+    color: var(--pink);
   }
 
   .how__step p {
-    color: var(--ink-soft);
+    color: var(--cream-soft);
     font-size: 1rem;
   }
 
@@ -139,7 +133,8 @@ const steps = [
   }
 
   .card {
-    background: var(--paper);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: clamp(1.4rem, 3vw, 2rem);
     display: grid;
@@ -148,21 +143,22 @@ const steps = [
   }
 
   .card p {
-    color: var(--ink-soft);
+    color: var(--cream-soft);
     font-size: 1rem;
   }
 
   .card--price {
-    background: var(--red);
-    color: var(--paper);
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--bg);
   }
 
   .card--price p {
-    color: rgb(255 255 255 / 0.9);
+    color: rgb(29 12 13 / 0.85);
   }
 
   .card .card__big {
-    color: var(--paper);
+    color: var(--bg);
     font-family: var(--font-display);
     font-size: clamp(3.5rem, 10vw, 4.5rem);
     font-weight: 600;
@@ -179,7 +175,7 @@ const steps = [
   }
 
   .card .card__icon {
-    color: var(--red);
+    color: var(--pink);
   }
 
   .tags {
@@ -189,18 +185,5 @@ const steps = [
     margin: 0.25rem 0 0.5rem;
     padding: 0;
     list-style: none;
-  }
-
-  .tags li {
-    padding: 0.3rem 0.8rem;
-    border: 1.5px solid var(--ink);
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  .tags li:nth-child(3) {
-    border-color: var(--red);
-    color: var(--red);
   }
 </style>

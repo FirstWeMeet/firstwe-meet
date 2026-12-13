@@ -1,0 +1,118 @@
+---
+import { categorieen, replyUrl, type Oproep } from '../data/oproepen';
+import { site } from '../data/site';
+
+interface Props {
+  oproep: Oproep;
+}
+const { oproep: o } = Astro.props;
+const who = [o.naam, o.leeftijd ? `${o.leeftijd} jaar` : undefined].filter(Boolean).join(', ');
+---
+
+<article class="oproep" data-categorie={o.categorie}>
+  <div class="oproep__top">
+    <span class="tag tag--pink">{categorieen[o.categorie]}</span>
+    {o.voorbeeld ? <span class="oproep__label">Voorbeeld</span> : <span class="oproep__id">#{o.id}</span>}
+  </div>
+  <h3 class="oproep__title">{o.titel}</h3>
+  <p class="oproep__text">{o.tekst}</p>
+  <div class="oproep__foot">
+    <span class="oproep__who">{who || 'Anoniem'}</span>
+    {
+      o.voorbeeld ? (
+        <span class="oproep__hint">Zo kan jouw oproep eruitzien</span>
+      ) : (
+        <a class="btn oproep__btn" href={replyUrl(site.forms.oproepReageren, o)} target="_blank" rel="noopener">
+          Reageer
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .oproep {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.85rem;
+    height: 100%;
+    padding: clamp(1.4rem, 3vw, 1.75rem);
+    border-radius: var(--radius);
+    background: var(--cream);
+    color: var(--bg);
+    box-shadow: 0 1.5rem 3rem -2rem rgb(0 0 0 / 0.7);
+  }
+
+  .oproep .tag--pink {
+    border-color: var(--wine);
+    color: var(--wine);
+  }
+
+  .oproep__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .oproep__label,
+  .oproep__id {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8d6b63;
+  }
+
+  .oproep__label {
+    padding: 0.2rem 0.55rem;
+    border: 1.5px dashed #b99a92;
+    border-radius: 0.35rem;
+    transform: rotate(-3deg);
+  }
+
+  .oproep__title {
+    font-size: 1.45rem;
+    color: var(--wine);
+  }
+
+  .oproep__text {
+    color: #4a2b2a;
+    font-size: 1rem;
+  }
+
+  .oproep__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #e2cbbd;
+  }
+
+  .oproep__who {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: #6d4b45;
+  }
+
+  .oproep__hint {
+    font-size: 0.85rem;
+    color: #8d6b63;
+    text-align: right;
+  }
+
+  .oproep__btn {
+    min-height: 2.5rem;
+    padding: 0.4rem 1.2rem;
+    background: var(--wine);
+    border-color: var(--wine);
+    color: var(--cream);
+  }
+
+  .oproep__btn:hover {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--bg);
+  }
+</style>

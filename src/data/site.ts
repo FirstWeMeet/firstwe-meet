@@ -1,27 +1,29 @@
 // Central place for everything you might want to change later.
-// TODO: replace the placeholders below before going live.
 
 export const site = {
   name: 'First We Meet',
   // TODO: your real domain (used for SEO, sitemap and share previews)
   url: 'https://firstwemeet.nl',
-  tagline: 'Blind date nights in Rotterdam',
+  tagline: 'Echt mensen ontmoeten in Rotterdam',
   description:
-    'Blind date nights at Gulle Gier, Rotterdam. Pick three nights, we find your match, and you only pay when you have a date: €20, first drink included. No swiping, no subscriptions.',
+    'First We Meet organiseert avonden in Rotterdam waar je echt nieuwe mensen ontmoet: blind date nights, single parties, friends edities en oproepen. Geen apps, geen swipes.',
   motto: ['Leave the history.', 'Choose the mystery.'],
-  venue: {
-    name: 'Gulle Gier',
-    city: 'Rotterdam',
-  },
-  price: {
-    amount: 20,
-    currency: 'EUR',
-    includes: 'first drink included',
-  },
+  city: 'Rotterdam',
+  email: 'info@firstwemeet.nl',
   socials: {
-    // TODO: fill in your real handles + links
     instagram: { handle: '@firstwemeet', url: 'https://www.instagram.com/firstwemeet' },
     tiktok: { handle: '@firstwemeet', url: 'https://www.tiktok.com/@firstwemeet' },
   },
-  signupOpen: false,
+  // Tally forms
+  forms: {
+    blindDateNl: 'https://tally.so/r/Qo2Q5p',
+    blindDateEn: 'https://tally.so/r/Qo2Qz1',
+    oproepPlaatsen: 'X5eNbP',
+    oproepReageren: 'https://tally.so/r/laN4Eo',
+  },
+  blindDate: {
+    venue: 'Café De Gulle Gier',
+    price: 20,
+    includes: 'eerste drankje inbegrepen',
+  },
 };

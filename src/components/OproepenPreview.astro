@@ -15,7 +15,7 @@ const latest = oproepen.slice(0, 3);
         </h2>
       </div>
       <p class="lead">
-        Een tennismaatje voor woensdag, iemand om de F1 mee te kijken of een date die net zo graag wandelt als jij. Plaats
+        Een tennismaatje voor woensdag, iemand om de F1 mee te kijken of iemand die net zo graag wandelt als jij. Plaats
         een oproep, wij zetten hem anoniem online en brengen jullie in contact.
       </p>
     </div>
@@ -29,6 +29,12 @@ const latest = oproepen.slice(0, 3);
         ))
       }
     </ul>
+
+    <ol class="preview__how" aria-label="Zo werkt reageren">
+      <li><strong>Reageer</strong> Zie je een oproep die bij je past? Klik op Reageer en laat een berichtje achter.</li>
+      <li><strong>Wij sturen het door</strong> Je reactie komt bij ons binnen. Je gegevens staan nooit op de site.</li>
+      <li><strong>Jullie ontmoeten elkaar</strong> Voelt het voor jullie allebei goed? Dan brengen we jullie met elkaar in contact.</li>
+    </ol>
 
     <div class="preview__actions">
       <a class="btn" href="/oproepen#plaatsen">Plaats een oproep</a>
@@ -82,6 +88,37 @@ const latest = oproepen.slice(0, 3);
 
   .preview__list li:hover {
     transform: rotate(0) translateY(-4px);
+  }
+
+  .preview__how {
+    list-style: none;
+    counter-reset: how;
+    margin: clamp(2rem, 5vw, 3rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem 2rem;
+    color: var(--cream-soft);
+  }
+
+  .preview__how li {
+    counter-increment: how;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 1rem;
+  }
+
+  .preview__how strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+
+  .preview__how strong::before {
+    content: counter(how) '. ';
+    color: var(--pink);
   }
 
   .preview__actions {

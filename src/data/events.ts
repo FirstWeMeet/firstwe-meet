@@ -27,13 +27,13 @@ export const upcoming: UpcomingEvent[] = [
     revealed: false,
   },
   {
-    name: 'Single Party',
+    name: 'Party',
     hint: 'Hint: zet je dansschoenen alvast klaar.',
     revealed: false,
   },
   {
     name: 'Friends Edition',
-    hint: 'Hint: eerst even snel kennismaken, daarna samen borrelen. Met je nieuwe vrienden.',
+    hint: 'Hint: niet elke klik hoeft een match te zijn.',
     revealed: false,
   },
 ];

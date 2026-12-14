@@ -7,11 +7,8 @@
 // - voorbeeld: true shows a "Voorbeeld" label and no reply button.
 //   Remove the examples once real oproepen are online.
 
-export type Categorie = 'date' | 'vriendschap' | 'activiteit' | 'anders';
-
 export type Oproep = {
   id: string;
-  categorie: Categorie;
   titel: string;
   tekst: string;
   naam?: string;
@@ -20,17 +17,17 @@ export type Oproep = {
   voorbeeld?: boolean;
 };
 
-export const categorieen: Record<Categorie, string> = {
-  date: 'Date',
-  vriendschap: 'Vriendschap',
-  activiteit: 'Sport & activiteit',
-  anders: 'Iets anders',
-};
-
 export const oproepen: Oproep[] = [
   {
+    id: 'v4',
+    titel: 'Foodie zoekt een date',
+    tekst:
+      'Ik sta graag in de keuken, maar uit eten gaan vind ik nog leuker. Ik zoek een man tussen de 27 en 35 voor een eerste date: een goed glas wijn, lekker eten en een gesprek dat vanzelf gaat. Bonuspunten als je om jezelf kunt lachen.',
+    geplaatst: '2026-12-14',
+    voorbeeld: true,
+  },
+  {
     id: 'v3',
-    categorie: 'vriendschap',
     titel: 'Wie kijkt de F1 met mij?',
     tekst:
       'Mijn vrienden snappen niks van undercuts en DRS. Ik zoek iemand om op zondag de race mee te kijken, met snacks en veel te sterke meningen.',
@@ -39,7 +36,6 @@ export const oproepen: Oproep[] = [
   },
   {
     id: 'v2',
-    categorie: 'vriendschap',
     titel: 'Wandelliefhebber zoekt wandelmaatje (en wie weet meer)',
     tekst:
       'Ik ben het gelukkigst op een lange wandeling met een thermoskan koffie. Ik zoek een vrouw tussen de 25 en 35 die daar ook van houdt. Vooral op zoek naar vriendschap, maar als het meer wordt, sta ik daar zeker voor open.',
@@ -48,7 +44,6 @@ export const oproepen: Oproep[] = [
   },
   {
     id: 'v1',
-    categorie: 'activiteit',
     titel: 'Tennismaatje gezocht voor woensdag',
     tekst:
       'Ik speel al een paar jaar en zoek iemand om op woensdagavond een balletje mee te slaan. Niveau maakt niet zoveel uit, gezelligheid wel.',

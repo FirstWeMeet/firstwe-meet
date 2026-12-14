@@ -2,10 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import OproepCard from '../components/OproepCard.astro';
-import { oproepen, categorieen, type Categorie } from '../data/oproepen';
+import { oproepen } from '../data/oproepen';
 import { site } from '../data/site';
-
-const used = Object.keys(categorieen).filter((c) => oproepen.some((o) => o.categorie === c)) as Categorie[];
 
 const steps = [
   { title: 'Plaats je oproep', text: 'Via het formulier hieronder, of stuur ons een DM op Instagram.' },
@@ -53,20 +51,6 @@ const steps = [
           <p class="eyebrow">Het prikbord</p>
           <h2 id="board-title">Oproepen</h2>
         </div>
-        {
-          used.length > 1 && (
-            <div class="filters" role="group" aria-label="Filter op soort oproep">
-              <button type="button" class="filter" aria-pressed="true" data-filter="alles">
-                Alles
-              </button>
-              {used.map((c) => (
-                <button type="button" class="filter" aria-pressed="false" data-filter={c}>
-                  {categorieen[c]}
-                </button>
-              ))}
-            </div>
-          )
-        }
       </div>
 
       {
@@ -81,13 +65,12 @@ const steps = [
       <ul class="board__list">
         {
           oproepen.map((o) => (
-            <li data-categorie={o.categorie}>
+            <li>
               <OproepCard oproep={o} />
             </li>
           ))
         }
       </ul>
-      <p class="board__empty" hidden>Nog geen oproepen in deze categorie. Misschien is de jouwe de eerste?</p>
     </div>
   </section>
 
@@ -139,26 +122,6 @@ const steps = [
       });
     }
   });
-</script>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
-  const items = document.querySelectorAll<HTMLElement>('.board__list > li');
-  const empty = document.querySelector<HTMLElement>('.board__empty');
-
-  buttons.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      let shown = 0;
-      items.forEach((li) => {
-        const show = f === 'alles' || li.dataset.categorie === f;
-        li.hidden = !show;
-        if (show) shown++;
-      });
-      if (empty) empty.hidden = shown > 0;
-    }),
-  );
 </script>
 
 <style>
@@ -214,37 +177,6 @@ const steps = [
     gap: 1.5rem;
   }
 
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .filter {
-    min-height: 2.5rem;
-    padding: 0.4rem 1rem;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: transparent;
-    color: var(--cream-soft);
-    font: inherit;
-    font-size: 0.92rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .filter:hover {
-    border-color: var(--pink);
-    color: var(--cream);
-  }
-
-  .filter[aria-pressed='true'] {
-    background: var(--pink);
-    border-color: var(--pink);
-    color: var(--bg);
-  }
-
   .board__note {
     margin-top: 1.5rem;
     padding: 1rem 1.25rem;
@@ -282,10 +214,6 @@ const steps = [
     transform: rotate(0.6deg);
   }
 
-  .board__empty {
-    margin-top: 2rem;
-    color: var(--cream-soft);
-  }
 
   .place {
     background: var(--wine);

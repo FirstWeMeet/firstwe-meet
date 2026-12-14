@@ -1,5 +1,5 @@
 ---
-import { categorieen, replyUrl, type Oproep } from '../data/oproepen';
+import { replyUrl, type Oproep } from '../data/oproepen';
 import { site } from '../data/site';
 
 interface Props {
@@ -9,9 +9,8 @@ const { oproep: o } = Astro.props;
 const who = [o.naam, o.leeftijd ? `${o.leeftijd} jaar` : undefined].filter(Boolean).join(', ');
 ---
 
-<article class="oproep" data-categorie={o.categorie}>
+<article class="oproep">
   <div class="oproep__top">
-    <span class="tag tag--pink">{categorieen[o.categorie]}</span>
     {o.voorbeeld ? <span class="oproep__label">Voorbeeld</span> : <span class="oproep__id">#{o.id}</span>}
   </div>
   <h3 class="oproep__title">{o.titel}</h3>

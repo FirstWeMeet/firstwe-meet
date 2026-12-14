@@ -16,25 +16,20 @@ const { compact = false } = Astro.props;
       </div>
       <p class="lead night__lead">
         Op 10 december vond onze allereerste blind date night plaats. Een café vol mensen die elkaar nog nooit hadden
-        gezien. En dit stuurden jullie ons de dag erna:
+        gezien. Dit stuurden jullie ons de dag erna:
       </p>
     </div>
 
     <figure class="night__figure">
       <img
         class="night__photo"
-        src="/fotos/eerste-avond-zwart-wit.jpg"
-        alt="Zwart-witfoto van de eerste blind date night in Café De Gulle Gier, vol met tafeltjes en mensen."
+        src="/fotos/reacties-eerste-avond-zw.jpg"
+        alt="Zwart-witfoto van de eerste blind date night in Café De Gulle Gier, met daaroverheen echte berichtjes van gasten, zoals 'Heeee, wat ontzettend leuke avond!!! Echt genoten.', 'Het was zo'n succes' en 'Ben echt benieuwd naar de volgende events'."
         width="1800"
         height="1013"
         loading="lazy"
         decoding="async"
       />
-      <figcaption class="night__quotes">
-        <blockquote>Heeee, wat ontzettend leuke avond!!! Echt genoten.</blockquote>
-        <blockquote>Het was zo'n succes</blockquote>
-        <blockquote>Ben echt benieuwd naar de volgende events</blockquote>
-      </figcaption>
     </figure>
   </div>
 </section>
@@ -65,34 +60,4 @@ const { compact = false } = Astro.props;
     box-shadow: 0 2rem 4rem -2rem rgb(0 0 0 / 0.6);
   }
 
-  .night__quotes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: -2.5rem;
-    padding-inline: clamp(0.75rem, 3vw, 2rem);
-    position: relative;
-  }
-
-  .night__quotes blockquote {
-    margin: 0;
-    background: var(--cream);
-    color: var(--wine);
-    padding: 0.75rem 1.1rem;
-    border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
-    font-size: 1rem;
-    line-height: 1.35;
-    max-width: 22rem;
-    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
-  }
-
-  .night__quotes blockquote:nth-child(2) {
-    background: var(--pink);
-    color: var(--bg);
-    transform: rotate(-1.5deg);
-  }
-
-  .night__quotes blockquote:nth-child(3) {
-    transform: rotate(1deg);
-  }
 </style>

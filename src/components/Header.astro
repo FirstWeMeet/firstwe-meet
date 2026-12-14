@@ -1,6 +1,5 @@
 ---
 import Logo from './Logo.astro';
-import { site } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
@@ -28,10 +27,6 @@ const links = [
         }
       </ul>
     </nav>
-    <div class="header__ctas">
-      <a class="btn btn--ghost header__cta" href="/oproepen#plaatsen">Plaats een oproep</a>
-      <a class="btn header__cta" href={site.forms.blindDateNl} target="_blank" rel="noopener">Meld je aan</a>
-    </div>
   </div>
 </header>
 
@@ -48,7 +43,7 @@ const links = [
 
   .header__inner {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
     align-items: center;
     gap: 1rem;
     min-height: 4.25rem;
@@ -60,7 +55,7 @@ const links = [
 
   .header__nav {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     gap: clamp(1rem, 3vw, 2.25rem);
     margin: 0;
     padding: 0;
@@ -83,42 +78,15 @@ const links = [
     background-size: 100% 1.5px;
   }
 
-  .header__ctas {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .header__cta {
-    white-space: nowrap;
-    min-height: 2.5rem;
-    padding: 0.4rem 1.1rem;
-    font-size: 0.92rem;
-  }
-
   @media (max-width: 46rem) {
     .header__inner {
-      grid-template-columns: auto auto;
-      justify-content: space-between;
-      row-gap: 0;
-      padding-top: 0.6rem;
-    }
-
-    .header__nav-wrap {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      border-top: 1px solid var(--line);
-      margin-top: 0.6rem;
-    }
-
-    .header__cta {
-      padding: 0.35rem 0.75rem;
-      font-size: 0.82rem;
-      min-height: 2.25rem;
+      min-height: 3.75rem;
     }
 
     .header__nav {
-      justify-content: space-between;
-      padding-block: 0.35rem;
+      gap: clamp(0.6rem, 3vw, 1rem);
+      font-size: 0.86rem;
+      white-space: nowrap;
     }
   }
 </style>

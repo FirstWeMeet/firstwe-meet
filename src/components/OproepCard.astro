@@ -16,7 +16,7 @@ const who = [o.naam, o.leeftijd ? `${o.leeftijd} jaar` : undefined].filter(Boole
   <h3 class="oproep__title">{o.titel}</h3>
   <p class="oproep__text">{o.tekst}</p>
   <div class="oproep__foot">
-    <span class="oproep__who">{who || 'Anoniem'}</span>
+    <span class="oproep__who">{who}</span>
     {
       o.voorbeeld ? (
         <span class="oproep__hint">Zo kan jouw oproep eruitzien</span>

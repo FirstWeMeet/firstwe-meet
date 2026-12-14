@@ -11,7 +11,7 @@ export const site = {
   city: 'Rotterdam',
   email: 'info@firstwemeet.nl',
   socials: {
-    instagram: { handle: '@firstwemeet', url: 'https://www.instagram.com/firstwemeet' },
+    instagram: { handle: '@firstwemeet.nl', url: 'https://www.instagram.com/firstwemeet.nl/' },
     tiktok: { handle: '@firstwemeet', url: 'https://www.tiktok.com/@firstwemeet' },
   },
   // Tally forms

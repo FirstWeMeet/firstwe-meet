@@ -6,7 +6,7 @@ export const site = {
   url: 'https://firstwemeet.nl',
   tagline: 'Echt mensen ontmoeten in Rotterdam',
   description:
-    'First We Meet organiseert avonden in Rotterdam waar je echt nieuwe mensen ontmoet: blind date nights, single parties, friends edities en oproepen. Geen apps, geen swipes.',
+    'First We Meet organiseert avonden in Rotterdam waar je echt nieuwe mensen ontmoet: blind date nights, feesten, vriendenedities en oproepen. Geen apps, geen swipes.',
   motto: ['Leave the history.', 'Choose the mystery.'],
   city: 'Rotterdam',
   email: 'info@firstwemeet.nl',

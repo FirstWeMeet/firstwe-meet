@@ -15,7 +15,7 @@ export type UpcomingEvent = {
 export const upcoming: UpcomingEvent[] = [
   {
     name: 'Blind Date Night #2',
-    hint: 'Eén tafel, twee drankjes en iemand die je nog nooit hebt gezien. Na 10 december wilden jullie meer, dus hij komt er.',
+    hint: 'Eén tafel, twee drankjes en iemand die je nog nooit hebt gezien. De eerste editie was zo’n succes dat we een tweede avond organiseren.',
     revealed: true,
     status: 'Aanmelden kan al',
     href: '/blind-dates',
@@ -27,13 +27,13 @@ export const upcoming: UpcomingEvent[] = [
     revealed: false,
   },
   {
-    name: 'Party',
+    name: 'Feest',
     hint: 'Hint: zet je dansschoenen alvast klaar.',
     revealed: false,
   },
   {
-    name: 'Friends Edition',
-    hint: 'Hint: niet elke klik hoeft een match te zijn.',
+    name: 'Vriendeneditie',
+    hint: 'Hint: niet elke klik hoeft liefde te zijn.',
     revealed: false,
   },
 ];

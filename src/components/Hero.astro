@@ -19,8 +19,11 @@ const steps = ['have children', 'get married', 'have s*x', 'fall in love'];
 
     <h1 class="hero__title" translate="no">
       <span class="hero__fixed">First we</span>
-      <span class="hero__slot" aria-hidden="true" data-steps={JSON.stringify(steps)}>
-        <span class="hero__word is-final">meet.</span>
+      <span class="hero__slot" aria-hidden="true">
+        <span class="hero__reel">
+          <span class="hero__word is-final">meet.</span>
+          {[...steps].reverse().map((s) => <span class="hero__word">{s}</span>)}
+        </span>
       </span>
       <span class="sr-only">meet.</span>
     </h1>
@@ -38,29 +41,33 @@ const steps = ['have children', 'get married', 'have s*x', 'fall in love'];
 </section>
 
 <script>
-  const slot = document.querySelector<HTMLElement>('.hero__slot');
+  // A wheel that rolls downwards: each next word drops in from above,
+  // speeding up and then slowing down until it lands on "meet.".
+  const reel = document.querySelector<HTMLElement>('.hero__reel');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (slot && !reduce) {
-    const steps: string[] = JSON.parse(slot.dataset.steps ?? '[]');
-    const word = slot.querySelector<HTMLElement>('.hero__word')!;
+  if (reel && !reduce) {
+    const count = reel.children.length; // steps + "meet."
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-    const play = async () => {
-      for (const step of steps) {
-        word.className = 'hero__word is-in';
-        word.textContent = step;
-        await wait(900);
-        word.classList.add('is-struck');
-        await wait(650);
-        word.classList.add('is-out');
-        await wait(250);
-      }
-      word.className = 'hero__word is-in is-final';
-      word.textContent = 'meet.';
+    const moveTo = (index: number, ms: number, ease: string) => {
+      reel.style.transition = `transform ${ms}ms ${ease}`;
+      reel.style.transform = `translateY(${-index * 100 / count}%)`;
     };
 
-    play();
+    const spin = async () => {
+      moveTo(count - 1, 0, 'linear'); // start at "have children"
+      reel.classList.add('is-spinning');
+      await wait(750);
+      const rhythm = [480, 360, 360, 0]; // pause after each tick
+      for (let i = count - 2, t = 0; i >= 0; i--, t++) {
+        const last = i === 0;
+        moveTo(i, last ? 650 : 260, last ? 'cubic-bezier(0.34, 1.45, 0.5, 1)' : 'cubic-bezier(0.5, 0, 0.3, 1)');
+        await wait((last ? 650 : 260) + rhythm[t]);
+      }
+      reel.classList.remove('is-spinning');
+    };
+
+    spin();
   }
 </script>
 
@@ -108,63 +115,31 @@ const steps = ['have children', 'get married', 'have s*x', 'fall in love'];
   }
 
   .hero__slot {
-    min-height: 1.05em;
+    height: 1.15em;
+    overflow: hidden;
     white-space: nowrap;
+    /* soft edges so it feels like a turning wheel */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+
+  .hero__reel {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
   }
 
   .hero__word {
-    display: inline-block;
-    position: relative;
+    display: block;
+    height: 1.15em;
+    line-height: 1.1;
     font-style: italic;
     font-weight: 400;
     color: var(--cream-soft);
   }
 
-  .hero__word::after {
-    content: '';
-    position: absolute;
-    left: -0.04em;
-    right: -0.04em;
-    top: 54%;
-    height: 0.07em;
-    background: var(--pink);
-    border-radius: 99px;
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .hero__word.is-in {
-    animation: word-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-
-  .hero__word.is-struck::after {
-    transform: scaleX(1);
-  }
-
-  .hero__word.is-out {
-    opacity: 0;
-    transform: translateY(-0.15em);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-
   .hero__word.is-final {
     color: var(--pink);
-  }
-
-  .hero__word.is-final::after {
-    display: none;
-  }
-
-  @keyframes word-in {
-    from {
-      opacity: 0;
-      transform: translateY(0.25em);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
   }
 
   .hero__lead {

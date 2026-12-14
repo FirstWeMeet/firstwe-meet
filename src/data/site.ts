@@ -16,8 +16,8 @@ export const site = {
   },
   // Tally forms
   forms: {
-    blindDateNl: 'https://tally.so/r/Qo2Q5p',
-    blindDateEn: 'https://tally.so/r/Qo2Qz1',
+    blindDateNl: 'https://tally.so/r/o9Aage',
+    blindDateEn: 'https://tally.so/r/8Ndg2O',
     oproepPlaatsen: 'X5eNbP',
     oproepReageren: 'https://tally.so/r/laN4Eo',
   },
